@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Contable Profesional</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-blue-900">ContaPlus</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#inicio" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Inicio</a>
+                        <a href="#servicios" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Servicios</a>
+                        <a href="#contacto" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Contacto</a>
+                        <button class="mi-boton" onclick="location.href='index1.html'">Software</button>
+
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="#inicio" class="superior">Inicio</a>
+                <a href="#servicios" class="superior">Servicios</a>
+                <a href="#contacto" class="superior">Contacto</a>
+                <button onclick="toggleClientArea()" class="w-full text-left bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-md text-base font-medium">Área de Clientes</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="gradient-bg text-white pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Estudio Contable Profesional</h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Más de 15 años brindando servicios contables, tributarios y de asesoría financiera con excelencia y confianza.</p>
+                <div class="space-x-4">
+                    <a href="#servicios" class="bg-white text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">Nuestros Servicios</a>
+                    <a href="#contacto" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-colors">Contactar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Acerca de Nosotros</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Somos un estudio contable comprometido con la excelencia y el crecimiento de nuestros clientes.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Misión</h3>
+                    <p class="text-gray-600">Brindar servicios contables y tributarios de alta calidad, ayudando a nuestros clientes a tomar decisiones financieras informadas.</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Visión</h3>
+                    <p class="text-gray-600">Ser el estudio contable de referencia, reconocido por nuestra innovación, integridad y compromiso con el éxito de nuestros clientes.</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Valores</h3>
+                    <p class="text-gray-600">Integridad, transparencia, excelencia profesional y compromiso con el crecimiento sostenible de nuestros clientes.</p>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="text-center mb-12">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Nuestro Equipo</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="w-24 h-24 bg-blue-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-blue-800">MC</span>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">María Contreras</h4>
+                        <p class="text-blue-600 mb-2">Contadora Pública - Socia Fundadora</p>
+                        <p class="text-gray-600 text-sm">15 años de experiencia en contabilidad empresarial y tributación.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="w-24 h-24 bg-blue-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-blue-800">JR</span>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">Juan Rodríguez</h4>
+                        <p class="text-blue-600 mb-2">Especialista en Auditoría</p>
+                        <p class="text-gray-600 text-sm">Certificado en auditoría financiera con experiencia en empresas medianas.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="w-24 h-24 bg-blue-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-blue-800">AL</span>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">Ana López</h4>
+                        <p class="text-blue-600 mb-2">Asesora Tributaria</p>
+                        <p class="text-gray-600 text-sm">Especialista en planificación tributaria y cumplimiento normativo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="bg-gray-50 p-8 rounded-lg">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Términos y Condiciones</h3>
+                <div class="text-gray-600 space-y-4">
+                    <p><strong>Confidencialidad:</strong> Toda la información proporcionada por nuestros clientes es tratada con absoluta confidencialidad y bajo estrictos protocolos de seguridad.</p>
+                    <p><strong>Responsabilidad Profesional:</strong> Nuestros servicios se rigen por las normas profesionales contables y estamos respaldados por seguros de responsabilidad profesional.</p>
+                    <p><strong>Plazos de Entrega:</strong> Nos comprometemos a cumplir con los plazos acordados. Los retrasos por causas ajenas a nuestro control serán comunicados oportunamente.</p>
+                    <p><strong>Facturación:</strong> Los honorarios se facturan según lo acordado en el contrato de servicios. Los pagos vencidos generarán intereses según la tasa legal vigente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nuestros Servicios</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Ofrecemos una gama completa de servicios contables y financieros para empresas de todos los tamaños.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Contabilidad General</h3>
+                    <p class="text-gray-600 mb-4">Llevamos la contabilidad completa de tu empresa, desde el registro de operaciones hasta la elaboración de estados financieros.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Registro de operaciones diarias</li>
+                        <li>• Estados financieros mensuales</li>
+                        <li>• Conciliaciones bancarias</li>
+                        <li>• Control de inventarios</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Tributación</h3>
+                    <p class="text-gray-600 mb-4">Asesoramiento integral en materia tributaria para optimizar la carga fiscal de tu empresa de manera legal.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Declaraciones mensuales y anuales</li>
+                        <li>• Planificación tributaria</li>
+                        <li>• Asesoría en fiscalizaciones</li>
+                        <li>• Recursos y apelaciones</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Planillas y RRHH</h3>
+                    <p class="text-gray-600 mb-4">Gestión completa de planillas de sueldos y administración de recursos humanos para tu empresa.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Cálculo de planillas mensuales</li>
+                        <li>• Liquidaciones de beneficios</li>
+                        <li>• Declaraciones ante SUNAT</li>
+                        <li>• Asesoría laboral</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Auditoría Financiera</h3>
+                    <p class="text-gray-600 mb-4">Auditorías independientes para verificar la razonabilidad de tus estados financieros y mejorar controles internos.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Auditoría de estados financieros</li>
+                        <li>• Revisión de controles internos</li>
+                        <li>• Auditorías especiales</li>
+                        <li>• Informes de gestión</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Asesoría Financiera</h3>
+                    <p class="text-gray-600 mb-4">Consultoría estratégica para la toma de decisiones financieras y el crecimiento sostenible de tu negocio.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Análisis financiero</li>
+                        <li>• Proyecciones y presupuestos</li>
+                        <li>• Evaluación de inversiones</li>
+                        <li>• Reestructuración financiera</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Formalización de Empresas</h3>
+                    <p class="text-gray-600 mb-4">Te acompañamos en todo el proceso de constitución y formalización de tu empresa desde el inicio.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Constitución de empresas</li>
+                        <li>• Trámites ante SUNAT</li>
+                        <li>• Licencias municipales</li>
+                        <li>• Asesoría en régimen tributario</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contacto</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Estamos aquí para ayudarte. Contáctanos y te responderemos a la brevedad.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-gray-50 p-8 rounded-lg">
+                    <h3 class="text-2xl font-semibold mb-6">Envíanos un mensaje</h3>
+                    <form onsubmit="handleContactForm(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Apellido</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Correo electrónico</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <textarea required rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors w-full">Enviar Mensaje</button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4">Información de Contacto</h3>
+                        <p class="text-gray-600 mb-2">📍 Av. Principal 123, Lima, Perú</p>
+                        <p class="text-gray-600 mb-2">📞 (01) 456-7890</p>
+                        <p class="text-gray-600 mb-2">📧 contacto@contaplus.com</p>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-semibold mb-2">Horario de Atención</h4>
+                        <p class="text-gray-600">Lunes a Viernes: 9:00 a.m. - 6:00 p.m.<br>Sábados: 9:00 a.m. - 1:00 p.m.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 ContaPlus. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleClientArea() {
+            alert('Área de clientes en construcción.');
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('Gracias por contactarnos. Te responderemos pronto.');
+        }
+    </script>
+</body>
+</html>

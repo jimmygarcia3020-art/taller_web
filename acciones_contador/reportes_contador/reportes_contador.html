@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportes Contables</title>
+
+  <link rel="stylesheet" href="../../style_contador_slidebar.css">
+  <link rel="stylesheet" href="style_reportes_contador.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+    <button class="toggle-btn" id="toggle-btn">☰</button>
+    <ul>
+        <li><a href="../../index_contador.html"><span class="emoji">🏠</span><span class="text">Inicio</span></a></li>
+        <li><a href="../ingresos_contador/ingresos_contador.html"><span class="emoji">💰</span><span class="text">Ingresos</span></a></li>
+        <li><a href="../egresos_contador/egresos_contador.html"><span class="emoji">💸</span><span class="text">Egresos</span></a></li>
+
+        <div class="dropdown" id="contabilidadDropdownContainer">
+            <button class="dropdown-btn">
+                <span class="emoji">📊</span><span class="text">Contabilidad</span>
+            </button>
+            <div class="dropdown-content">
+                <button onclick="window.location.href= '../contabilidad_contador/subir_documentos/subir_documentos.html'">📂 Subir Documentos</button>
+                <button onclick="window.location.href='../contabilidad_contador/audit_compras/audit_compras.html'">🧾 Audit Compras</button>
+                <button onclick="window.location.href='../contabilidad_contador/audit_ventas/audit_ventas.html'">💼 Audit Ventas</button>
+            </div>
+        </div>
+
+        <li><a href="../impuestos_contador/impuestos_contador.html"><span class="emoji">🧮</span><span class="text">Impuestos</span></a></li>
+        <li><a href="reportes_contador.html"><span class="emoji">📈</span><span class="text">Reportes</span></a></li>
+        <li><a href="#"><span class="emoji">🚪</span><span class="text">Cerrar sesión</span></a></li>
+    </ul>
+</nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+    <h1>📊 Reportes Contables </h1>
+
+    <!-- 🔥 NUEVA SECCIÓN DE BOTONES PARA IR A REPORTES -->
+   
+
+    <style>
+      .report-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 25px;
+      }
+
+      .btn-link {
+        background-color: #4C8BF5;
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.2s;
+      }
+
+      .btn-link:hover {
+        background-color: #336FD1;
+      }
+    </style>
+
+    <!-- --- RESTO DE TU CONTENIDO ORIGINAL --- -->
+
+    <div class="actions-top">
+      <button id="btnAgregar">➕ Agregar</button>
+      <button id="btnEliminarSeleccionados">🗑️ Eliminar Seleccionados</button>
+      <button id="btnActualizar">🔄 Actualizar</button>
+    </div>
+
+    <div class="filter-section">
+      <label for="tipo">Tipo:</label>
+      <select id="tipo">
+        <option value="ventas">Ventas</option>
+        <option value="compras">Compras</option>
+        
+      </select>
+
+      <label for="fechaInicio">Desde:</label>
+      <input type="date" id="fechaInicio">
+
+      <label for="fechaFin">Hasta:</label>
+      <input type="date" id="fechaFin">
+
+      <button id="filtrar">Filtrar</button>
+
+      <button class="btn-link" onclick="window.location.href='../reportes_contador/pagos_mes.html'">
+        📅 Pagos por Mes
+      </button>
+
+      <button class="btn-link" onclick="window.location.href='../reportes_contador/metodos_pago.html'">
+        💳 Métodos de Pago
+      </button>
+
+      <button class="btn-link" onclick="window.location.href='../reportes_contador/pagos_cliente.html'">
+        👤 Pagos por Cliente
+      </button>
+
+      <button class="btn-link" onclick="window.location.href='../reportes_contador/pagos_proveedor.html'">
+        🏢 Pagos por Proveedor
+      </button>
+
+      <button class="btn-link" onclick="window.location.href='../reportes_contador/igv_generado.html'">
+        🧾 IGV Generado
+      </button>
+    </div>
+
+    <div class="report-container">
+      <table id="tablaReportes">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll"></th>
+            <th>Fecha</th>
+            <th>Documento</th>
+            <th>Entidad</th>
+            <th>Descripción</th>
+            <th>Monto (S/)</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="totales">
+        Total general: <span id="total">S/ 0.00</span>
+      </div>
+    </div>
+  </main>
+
+<script src="script_reportes_contador.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

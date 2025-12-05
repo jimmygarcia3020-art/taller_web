@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel Contable - Corregido</title>
+
+<link rel="stylesheet" href="style_contador_slidebar.css" />
+<link rel="stylesheet" href="style_menu_principal_contador.css" />
+
+<!-- CSS específico y robusto para el modal (pone esto al head para que cargue antes del render) -->
+<style>
+/* Modal overlay (forzado para que no actúe como sidebar) */
+#modalClientes {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: none !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: rgba(0,0,0,0.42) !important;
+  z-index: 99999 !important;
+  padding: 18px !important;
+  box-sizing: border-box !important;
+}
+
+/* mostrar */
+#modalClientes.active {
+  display: flex !important;
+}
+
+/* caja modal */
+#modalClientes .modal-clientes {
+  width: 460px !important;
+  max-width: 100% !important;
+  max-height: 86vh !important;
+  overflow-y: auto !important;
+  background: var(--blanco, #fff) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35) !important;
+  padding: 20px !important;
+  transform-origin: center center !important;
+  animation: modalPop 180ms ease-out !important;
+}
+
+/* anim */
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* header modal */
+#modalClientes .modal-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 12px !important;
+  gap: 12px !important;
+}
+
+#modalClientes .modal-header .titulo {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--azul-oscuro, #123452) !important;
+}
+
+/* cerrar */
+#cerrarModalClientes {
+  background: transparent !important;
+  border: none !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+  color: var(--texto, #222) !important;
+}
+
+/* buscador */
+#buscadorClientes {
+  width: 100% !important;
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid #d1d6df !important;
+  margin-bottom: 14px !important;
+  box-sizing: border-box !important;
+  font-size: 14px !important;
+}
+
+/* lista / grupos */
+#listaClientes { display:block !important; width:100% !important; }
+#listaClientes .grupo-clientes { margin-bottom: 12px !important; }
+#listaClientes .titulo-grupo { margin: 6px 0 !important; font-size: 13px !important; color: var(--azul-acento, #0b66d6) !important; font-weight:700 !important; }
+
+/* items */
+#listaClientes .cliente-item {
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  background: var(--azul-claro-fondo, #f5f8fb) !important;
+  margin-bottom: 8px !important;
+  cursor: pointer !important;
+  transition: background 140ms ease, transform 80ms ease !important;
+  color: var(--azul-oscuro, #0b2b4a) !important;
+  font-weight: 600 !important;
+}
+#listaClientes .cliente-item:hover {
+  background: var(--azul-claro-decorativo, #e6f0ff) !important;
+  transform: translateX(4px) !important;
+}
+
+/* asegurar que el sidebar no esté por encima */
+#sidebar, .sidebar { z-index: 10 !important; position: relative !important; }
+
+/* responsive */
+@media (max-width: 520px) {
+  #modalClientes .modal-clientes { width: 96% !important; padding: 14px !important; }
+}
+</style>
+
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+    <button class="toggle-btn" id="toggle-btn">☰</button>
+    <ul>
+        <li><a href="index_contador.html"><span class="emoji">🏠</span><span class="text">Inicio</span></a></li>
+        <li><a href="acciones_contador/ingresos_contador/ingresos_contador.html"><span class="emoji">💰</span><span class="text">Ingresos</span></a></li>
+        <li><a href="acciones_contador/egresos_contador/egresos_contador.html"><span class="emoji">💸</span><span class="text">Egresos</span></a></li>
+
+        <div class="dropdown" id="contabilidadDropdownContainer">
+            <button class="dropdown-btn" onclick="toggleDropdown('contabilidadDropdownContainer')">
+                <span class="emoji">📊</span><span class="text">Contabilidad</span>
+            </button>
+            <div class="dropdown-content">
+                <button onclick="window.location.href= 'acciones_contador/contabilidad_contador/subir_documentos/subir_documentos.html'">📂 Subir Documentos</button>
+                <button onclick="window.location.href='acciones_contador/contabilidad_contador/audit_compras/audit_compras.html'">🧾 Audit Compras</button>
+                <button onclick="window.location.href='acciones_contador/contabilidad_contador/audit_ventas/audit_ventas.html'">💼 Audit Ventas</button>
+            </div>
+        </div>
+
+        <li><a href="acciones_contador/impuestos_contador/impuestos_contador.html"><span class="emoji">🧮</span><span class="text">Impuestos</span></a></li>
+        <li><a href="acciones_contador/reportes_contador/reportes_contador.html"><span class="emoji">📈</span><span class="text">Reportes</span></a></li>
+        <li><a href="#"><span class="emoji">🚪</span><span class="text">Cerrar sesión</span></a></li>
+    </ul>
+</nav>
+
+<main class="main-content">
+    <header class="top-bar">
+        <div class="user-profile">
+            <div class="user-heading">
+                <div class="mi-cuenta" id="bienvenida-usuario">Bienvenido, Contador</div>
+                <p class="greeting-text">Panel de control y acceso rápido.</p>
+            </div>
+
+            <div class="contador-info-card">
+                <p class="info-label">Contador(a) a Cargo:</p>
+                <p class="info-data" id="contador-nombre">--</p>
+                <p class="info-label">Nombre del Estudio:</p>
+                <p class="info-data" id="contador-registro">--</p>
+            </div>
+        </div>
+
+        <div class="top-info">
+            <span class="top-icon">🔔</span>
+            <span class="top-icon">👤</span>
+        </div>
+    </header>
+
+    <section class="quick-stats-container">
+        <div class="stat-card stat-ingresos">
+            <span class="stat-emoji">💰</span>
+            <p class="stat-title">Ingresos Pendientes</p>
+            <p class="stat-value">S/ 12,500.00</p>
+        </div>
+
+        <div class="stat-card stat-egresos">
+            <span class="stat-emoji">💸</span>
+            <p class="stat-title">Egresos por Conciliar</p>
+            <p class="stat-value">S/ 4,200.00</p>
+        </div>
+
+        <div class="stat-card stat-documentos">
+            <span class="stat-emoji">📂</span>
+            <p class="stat-title">Docs. Pendientes Audit</p>
+            <p class="stat-value">14</p>
+        </div>
+    </section>
+
+    <section class="menu-container">
+        <div class="menu-card">
+            <div class="img-ref">
+                <img src="https://icons8.com/icon/118377/chat-message" alt="Centro de chats">
+            </div>
+            <h3>CENTRO DE CHATS</h3>
+            <button>Abrir chats</button>
+            <p class="info">chats abiertos: 6</p>
+        </div>
+
+        <div class="menu-card">
+            <div class="img-ref">
+                <img src="https://img.icons8.com/external-solid-style-regular-production/96/004a99/external-help-business-solid-style-regular-production-2.png" alt="Centro de ayuda">
+            </div>
+            <h3>CENTRO DE AYUDA</h3>
+            <button>Abrir chat</button>
+        </div>
+
+        <div class="menu-card">
+            <div class="img-ref">
+                <img src="https://img.icons8.com/external-solid-style-regular-production/96/004a99/external-group-business-solid-style-regular-production.png" alt="Seleccionar cliente">
+            </div>
+            <h3>SELECCIONAR CLIENTE</h3>
+            <button id="btnSeleccionarCliente">Abrir lista de clientes</button>
+        </div>
+    </section>
+</main>
+
+<!-- MODAL CLIENTES -->
+<div id="modalClientes" role="dialog" aria-hidden="true">
+  <div class="modal-clientes" role="document" aria-modal="true">
+    <div class="modal-header">
+      <div class="titulo">Seleccionar Cliente</div>
+      <button id="cerrarModalClientes" aria-label="Cerrar">✖</button>
+    </div>
+
+    <input id="buscadorClientes" type="text" placeholder="Buscar cliente..." autocomplete="off" />
+
+    <div id="listaClientes" class="lista-clientes">
+      <div class="grupo-clientes">
+        <h4 class="titulo-grupo">ID 1001</h4>
+        <div class="cliente-item" data-id="1001" data-nombre="Estudio Contable Alvarez">Estudio Contable Alvarez</div>
+      </div>
+
+      <div class="grupo-clientes">
+        <h4 class="titulo-grupo">ID 1002</h4>
+        <div class="cliente-item" data-id="1002" data-nombre="Importaciones Rivera SAC">Importaciones Rivera SAC</div>
+      </div>
+
+      <div class="grupo-clientes">
+        <h4 class="titulo-grupo">ID 1003</h4>
+        <div class="cliente-item" data-id="1003" data-nombre="Distribuidora Santa Rosa">Distribuidora Santa Rosa</div>
+      </div>
+
+      <div class="grupo-clientes">
+        <h4 class="titulo-grupo">ID 1004</h4>
+        <div class="cliente-item" data-id="1004" data-nombre="Servicios Luna EIRL">Servicios Luna EIRL</div>
+      </div>
+
+      <div class="grupo-clientes">
+        <h4 class="titulo-grupo">ID 1005</h4>
+        <div class="cliente-item" data-id="1005" data-nombre="Consultora MJ Perú">Consultora MJ Perú</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS: usa exactamente los mismos IDs del HTML -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const toggleBtn = document.getElementById("toggle-btn");
+  const sidebar = document.getElementById("sidebar");
+
+  if (toggleBtn && sidebar) {
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+    });
+  }
+
+  function toggleDropdown(dropdownId) {
+    const dropdown = document.getElementById(dropdownId);
+    if (!dropdown) return;
+    document.querySelectorAll(".dropdown.open").forEach(d => {
+      if (d.id !== dropdownId) d.classList.remove("open");
+    });
+    dropdown.classList.toggle("open");
+  }
+  window.toggleDropdown = toggleDropdown;
+
+  const btnAbrir = document.getElementById("btnSeleccionarCliente");
+  const modal = document.getElementById("modalClientes");
+  const btnCerrar = document.getElementById("cerrarModalClientes");
+  const lista = document.getElementById("listaClientes");
+  const buscador = document.getElementById("buscadorClientes");
+  const nombreHeader = document.getElementById("contador-nombre");
+  const bienvenida = document.getElementById("bienvenida-usuario");
+
+  if (btnAbrir && modal) {
+    btnAbrir.addEventListener("click", (e) => {
+      e.preventDefault();
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (buscador) setTimeout(() => buscador.focus(), 50);
+    });
+  }
+
+  if (btnCerrar && modal) {
+    btnCerrar.addEventListener("click", () => {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    });
+  }
+
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  if (lista) {
+    lista.addEventListener("click", (e) => {
+      const item = e.target.closest(".cliente-item");
+      if (!item) return;
+      const nombre = item.dataset.nombre || item.textContent.trim();
+      const id = item.dataset.id || "";
+      if (nombreHeader) nombreHeader.innerText = nombre;
+      if (bienvenida) bienvenida.innerText = `Cliente: ${nombre} ${id ? '('+id+')' : ''}`;
+      modal && modal.classList.remove("active");
+      document.body.style.overflow = "";
+    });
+  }
+
+  if (buscador) {
+    buscador.addEventListener("input", () => {
+      const q = buscador.value.trim().toLowerCase();
+      document.querySelectorAll("#listaClientes .cliente-item").forEach(ci => {
+        const nombre = (ci.dataset.nombre || ci.textContent).toLowerCase();
+        ci.style.display = nombre.includes(q) ? "block" : "none";
+      });
+      document.querySelectorAll("#listaClientes .grupo-clientes").forEach(gr => {
+        const anyVisible = Array.from(gr.querySelectorAll(".cliente-item")).some(x => x.style.display !== "none");
+        gr.style.display = anyVisible ? "block" : "none";
+      });
+    });
+  }
+});
+</script>
+
+</body>
+</html>
